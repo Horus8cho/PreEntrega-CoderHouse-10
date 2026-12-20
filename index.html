@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Explora el mundo Pokémon, descubre sus estadísticas, evoluciones y guarda tus favoritos.">
+
+    <title>Pokédex</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/sweetalert2@11"
+        defer>
+    </script>
+
+    <script src="./js/script.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+
+    <header class="header">
+
+        <div class="header-logo">
+
+            <div class="pokebola-logo"
+                 aria-hidden="true">
+            </div>
+
+            <h1>Pokédex</h1>
+
+            <p>Explora el mundo Pokémon</p>
+
+        </div>
+
+    </header>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+
+    <main class="main">
+
+
+        <!-- PRESENTACIÓN -->
+
+        <section class="presentacion">
+
+            <h2>Descubre el mundo Pokémon</h2>
+
+            <p>
+                Explora los primeros 151 Pokémon,
+                descubre sus tipos, habilidades,
+                estadísticas y evoluciones.
+                Guarda tus Pokémon favoritos y
+                crea tu propia colección.
+            </p>
+
+        </section>
+
+
+        <!-- BUSCADOR Y FILTROS -->
+
+        <section class="filtros">
+
+            <h2>Buscar Pokémon</h2>
+
+            <div class="buscador">
+
+                <label for="buscarPokemon">
+                    Nombre o número
+                </label>
+
+                <input
+                    type="search"
+                    id="buscarPokemon"
+                    placeholder="Ejemplo: Pikachu o 025"
+                    autocomplete="off"
+                >
+
+            </div>
+
+
+            <div class="filtro-tipo">
+
+                <label for="tipoPokemon">
+                    Tipo de Pokémon
+                </label>
+
+                <select id="tipoPokemon">
+
+                    <option value="todos">Todos los tipos</option>
+                    <option value="normal">Normal</option>
+                    <option value="fire">Fuego</option>
+                    <option value="water">Agua</option>
+                    <option value="grass">Planta</option>
+                    <option value="electric">Eléctrico</option>
+                    <option value="ice">Hielo</option>
+                    <option value="fighting">Lucha</option>
+                    <option value="poison">Veneno</option>
+                    <option value="ground">Tierra</option>
+                    <option value="flying">Volador</option>
+                    <option value="psychic">Psíquico</option>
+                    <option value="bug">Bicho</option>
+                    <option value="rock">Roca</option>
+                    <option value="ghost">Fantasma</option>
+                    <option value="dragon">Dragón</option>
+                    <option value="dark">Siniestro</option>
+                    <option value="steel">Acero</option>
+                    <option value="fairy">Hada</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- FILTRO DE FAVORITOS -->
+
+            <div class="filtro-favoritos">
+
+                <button
+                    type="button"
+                    id="mostrarFavoritos"
+                    class="btn-favoritos"
+                    aria-pressed="false"
+                >
+
+                    <span class="icono-favoritos"
+                          aria-hidden="true">
+                        ♥
+                    </span>
+
+                    Mis favoritos
+
+                    <span id="contadorFavoritos">
+                        0
+                    </span>
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- CATÁLOGO -->
+
+        <section class="catalogo">
+
+            <h2>Catálogo Pokémon</h2>
+
+            <p id="contadorPokemon"
+               aria-live="polite">
+                Preparando catálogo...
+            </p>
+
+
+            <!-- INDICADOR DE CARGA -->
+
+            <div
+                id="cargando"
+                class="cargando"
+                role="status"
+                hidden
+            >
+
+                <div class="spinner"
+                     aria-hidden="true">
+                </div>
+
+                <p>Cargando Pokémon...</p>
+
+            </div>
+
+
+            <!-- MENSAJE SIN RESULTADOS -->
+
+            <div id="sinResultados"
+                 role="status"
+                 hidden>
+
+                No se encontraron Pokémon.
+
+            </div>
+
+
+            <!-- TARJETAS GENERADAS CON JAVASCRIPT -->
+
+            <div
+                id="contenedorPokemon"
+                class="pokemon-grid"
+            ></div>
+
+
+            <!-- CARGAR MÁS -->
+
+            <button
+                type="button"
+                id="cargarMas"
+                class="btn-cargar"
+                hidden
+            >
+
+                Cargar más Pokémon
+
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <p>
+            Pokédex | Proyecto educativo de JavaScript
+        </p>
+
+        <p>
+
+            Información obtenida de
+
+            <a
+                href="https://pokeapi.co/"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                PokeAPI
+            </a>
+
+        </p>
+
+        <p>
+            Pokémon y sus personajes pertenecen
+            a sus respectivos propietarios.
+        </p>
+
+        <p>
+            Proyecto educativo no oficial.
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
